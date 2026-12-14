@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anton Zinchenko · Webdesign</title>
+<meta name="claude:search" content="Persönliche Bewerbungs- und Portfolio-Website eines Webdesigners und Frontend-Entwicklers. Besucher sehen Profil, Projekte mit Live-Demos, Berufserfahrung, Kenntnisse als interaktiven Graphen und Kontakt. Heller Aluminium-Look mit orangem Akzent, Partikel-Animation, Sprachumschalter und versteckter Konsole. Auch: Online-Lebenslauf, CV-Website, Portfolio.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Lebenslauf und Portfolio von Anton Zinchenko, Webdesigner und Frontend-Entwickler aus Dortmund.">
+<meta property="og:title" content="Anton Zinchenko · Webdesigner und Frontend-Entwickler">
+<meta property="og:description" content="Websites von Grund auf: Landingpages, Unternehmensseiten, Online-Shops. Dortmund, vor Ort oder remote.">
+<meta property="og:image" content="anton.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a personal studio site that has to prove skill in one minute
+   IDEA a precision instrument: aluminium body, black type, one orange pointer
+   PICTURE live particle field that forms the name and reacts to the cursor
+   COLOUR aluminium #e9eaec, black ink, orange #ff4f00 pointer; night #141517
+   TYPE Geist 300 large for display + Geist for text, Geist Mono for readouts
+   LAYOUT laptop: name and actions left, portrait right, particle field behind; phone: title, portrait, actions */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#f7f7f8,#1d1f21);--ink:light-dark(#111214,#eceef0);--muted:light-dark(#55595f,#a2a7ad);--line:light-dark(#cfd2d6,#2e3135);--acc:#ff4f00;--accSoft:light-dark(#ffe3d6,#3a1a0c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-ui=light]{color-scheme:light!important}:root[data-ui=dark]{color-scheme:dark!important}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 'Geist',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--acc);width:0;z-index:50}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:41}
+nav .in{display:flex;align-items:center;gap:20px;height:62px}
+.logo{font-weight:700;font-size:19px;text-decoration:none;letter-spacing:-.02em}
+.logo i{font-style:normal;color:var(--acc)}
+nav ul{display:flex;gap:24px;list-style:none;font-size:15px;margin-left:auto}
+nav ul a{text-decoration:none;color:var(--muted)}
+nav ul a:hover{color:var(--ink)}
+.tools{display:flex;gap:8px;align-items:center}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{font:500 13px 'Geist Mono',monospace;background:none;border:0;color:var(--muted);padding:7px 9px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.icon{display:grid;place-items:center;width:36px;height:34px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);cursor:pointer;font-size:16px}
+.hero{position:relative;overflow:hidden}
+#field{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;min-height:min(78svh,720px)}
+.tag{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:500}
+.tag b{width:8px;height:8px;border-radius:50%;background:#1fb35a;box-shadow:0 0 0 4px color-mix(in srgb,#1fb35a 25%,transparent)}
+h1{font-weight:300;font-size:clamp(44px,7vw,92px);line-height:1;letter-spacing:-.04em;margin:22px 0 18px}
+h1 span{display:block;font-weight:700}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--muted);max-width:560px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{font:inherit;font-weight:600;background:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:12px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink);transition:transform .15s,background .2s,color .2s;will-change:transform}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.pri:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn:not(.pri):hover{background:var(--ink);color:var(--bg)}
+.portrait{position:relative;max-width:420px;justify-self:end;width:100%}
+.portrait img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:22px;display:block;border:1px solid var(--line)}
+.secwrap{margin-top:10px}
+.seclead{height:2cm;display:flex;align-items:flex-end;justify-content:center;gap:8px;padding-bottom:4px;color:var(--muted);font:500 13px 'Geist Mono',monospace}
+.seclead svg{color:var(--acc);overflow:visible}
+.seclead .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:sdraw 2.8s cubic-bezier(.6,0,.3,1) infinite}
+.seclead .hd{stroke-dasharray:1;stroke-dashoffset:1;transform-origin:54px 44px;animation:shead 2.8s ease-out infinite}
+@keyframes sdraw{0%{stroke-dashoffset:1;opacity:1}48%{stroke-dashoffset:0}82%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes shead{0%,44%{stroke-dashoffset:1;opacity:1;transform:scale(1)}56%{stroke-dashoffset:0;transform:scale(1.35)}64%{transform:scale(1)}70%{transform:translateY(3px)}76%{transform:translateY(0)}82%{opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.seclead span{background:linear-gradient(90deg,var(--muted) 40%,var(--acc) 50%,var(--muted) 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 2.8s linear infinite}
+@keyframes shine{from{background-position:100% 0}to{background-position:-150% 0}}
+@keyframes bob{50%{transform:translateY(5px)}}
+.secret{height:58px;display:grid;place-items:center;font:500 clamp(14px,1.5vw,17px) 'Geist Mono',monospace;letter-spacing:.12em;color:var(--acc);white-space:nowrap;-webkit-mask-image:radial-gradient(circle 46px at var(--sx,-200px) var(--sy,-200px),#000 55%,transparent 100%);mask-image:radial-gradient(circle 46px at var(--sx,-200px) var(--sy,-200px),#000 55%,transparent 100%);user-select:none}
+.dial{position:absolute;left:-22px;bottom:calc(28px + 68px + 2cm);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:14px;box-shadow:0 14px 30px -18px #0006}
+.dial b{display:block;color:var(--acc)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:clamp(28px,4vw,48px)}
+.stat{background:var(--card);padding:20px 22px}
+.stat b{font:500 clamp(28px,3vw,40px)/1 'Geist Mono',monospace;color:var(--acc);display:block;margin-bottom:8px;white-space:nowrap}
+.stat span{font-size:14px;color:var(--muted)}
+h2{font-weight:700;font-size:clamp(32px,4vw,48px);letter-spacing:-.03em;line-height:1.05}
+.sub{color:var(--muted);margin:12px 0 34px;max-width:620px}
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;perspective:1200px}
+.project{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transform-style:preserve-3d;transition:transform .25s ease,box-shadow .25s}
+.project:hover{box-shadow:0 30px 60px -30px #0007}
+.shot{height:280px;overflow:hidden;border-bottom:1px solid var(--line)}
+.shot img{width:100%;display:block;transition:transform 2.6s ease}
+.project:hover .shot img{transform:translateY(calc(-100% + 280px))}
+.pbody{padding:22px 24px 26px}
+.pbody h3{font-size:21px;margin-bottom:6px}
+.pbody p{color:var(--muted);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chips span{font:500 12.5px 'Geist Mono',monospace;border:1px solid var(--line);padding:4px 9px;border-radius:7px}
+.more{margin-top:16px;font-weight:600;color:var(--acc)}
+.tl{position:relative;padding-left:34px}
+.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
+#tlfill{position:absolute;left:8px;top:6px;width:2px;height:0;background:var(--acc)}
+.job{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 26px;margin-bottom:18px}
+.job::before{content:"";position:absolute;left:-32px;top:28px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
+.when{font:500 14px 'Geist Mono',monospace;color:var(--acc)}
+.job h3{font-size:20px;margin:4px 0 2px}
+.where{color:var(--muted);font-size:15px;margin-bottom:10px}
+.job ul{padding-left:18px}
+.job li{margin:5px 0}
+.graphwrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px}
+.fig{position:relative;height:520px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;touch-action:none}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.hint{position:absolute;left:16px;bottom:12px;font:13px 'Geist Mono',monospace;color:var(--muted)}
+.skilllist{display:grid;gap:12px;align-content:start}
+.sk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.sk h3{font-size:15px;margin-bottom:8px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 26px}
+.box h3{font-size:19px;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row:last-child{border:0}
+.row span:last-child{color:var(--muted);text-align:right}
+.cta{background:var(--ink);color:var(--bg);border-radius:28px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+.cta p{opacity:.75;margin-top:12px}
+.cta .btn{border-color:var(--bg);color:var(--bg)}
+.cta .btn.pri{border-color:var(--acc);color:#fff}
+.contacts{display:grid;gap:12px;font:16px 'Geist Mono',monospace}
+.contacts a{text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--bg) 35%,transparent);padding-bottom:6px;overflow-wrap:anywhere}
+footer{padding:28px 16px 40px;text-align:center;color:var(--muted);font-size:14px}
+footer kbd{font:13px 'Geist Mono',monospace;border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+#term{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:min(680px,calc(100vw - 32px));height:340px;background:#0c0d0e;color:#e7e9ea;border-radius:14px;box-shadow:0 30px 80px -20px #000a;font:14px/1.5 'Geist Mono',monospace;z-index:60;display:flex;flex-direction:column;overflow:hidden}
+#term header{display:flex;gap:7px;align-items:center;padding:8px 10px 8px 12px;background:#1a1c1e}
+#term .tt{margin-left:8px;opacity:.5;font-size:12px}
+#tclose{margin-left:auto;background:#2a2c2f;color:#e7e9ea;border:0;border-radius:7px;padding:5px 10px;font:500 13px 'Geist Mono',monospace;cursor:pointer}
+#tclose:hover{background:var(--acc);color:#fff}
+#tclose small{opacity:.6;font-size:11px}
+#term header i{width:11px;height:11px;border-radius:50%;background:#3a3d40}
+#term header i:first-child{background:var(--acc)}
+#tout{flex:1;overflow:auto;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+#tin{display:flex;gap:8px;padding:10px 14px;border-top:1px solid #232527}
+#tin span{color:var(--acc)}
+#tin input{flex:1;background:none;border:0;color:inherit;font:inherit;outline:none}
+#egg{position:fixed;inset:0;z-index:65;display:grid;place-items:center;padding:24px;background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(6px)}
+.eggin{max-width:520px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px 28px;text-align:center;box-shadow:0 40px 90px -30px #0009}
+.eggbadge{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:30px}
+.eggin p{color:var(--muted);margin:10px 0 18px}
+.eggcode{font:500 clamp(24px,5vw,34px) 'Geist Mono',monospace;letter-spacing:.08em;border:1.5px dashed var(--acc);border-radius:12px;padding:12px;margin-bottom:6px}
+.eggsmall{font-size:13px}
+#ru{position:fixed;inset:0;z-index:70;background:#111;color:#fff;overflow:auto;padding:max(40px,env(safe-area-inset-top,0px)) max(5vw,16px) 48px}
+.ruin{max-width:820px;margin:0 auto;text-align:center}
+#ru img{width:min(240px,60vw);border-radius:20px;margin-bottom:18px}
+#ru h2{font-size:clamp(30px,5vw,46px)}
+#ru h3{font-size:22px;margin:34px 0 14px;text-align:left}
+#ru a{color:#ff8a52}
+.rulead{opacity:.9;margin:12px auto 0;font-size:18px;max-width:640px}
+.people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;text-align:left}
+.person{display:flex;gap:14px;background:#1c1d1f;border:1px solid #2c2e31;border-radius:14px;padding:16px;text-decoration:none;color:#fff!important}
+.person:hover{border-color:var(--acc)}
+.av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#0057b7 50%,#ffd700 50%);font:700 14px 'Geist',sans-serif;color:#fff;text-shadow:0 1px 2px #0008}
+.person small{display:block;opacity:.65;font-size:13px;margin:1px 0 6px}
+.person p{font-size:14.5px;opacity:.9}
+.nophoto{font-size:13.5px;opacity:.6;margin:20px auto 0;max-width:640px}
+.rubtns{margin-top:24px}
+#ru .rulang{display:inline-flex;gap:2px;border:1px solid #444;border-radius:999px;padding:3px;margin-bottom:22px}
+#ru .rulang button{font:500 13px 'Geist Mono',ui-monospace,monospace;color:#bbb;background:none;border:0;padding:7px 13px;border-radius:999px;cursor:pointer;min-width:44px}
+#ru .rulang button:hover{color:#fff}
+#ru .rulang button[aria-pressed=true]{background:#fff;color:#111}
+#ru .rugo{margin:30px 0 6px;color:#999;font-size:14px}
+#ru .btn{border-color:#fff;color:#fff;margin:4px}
+@media (max-width:640px){.people{grid-template-columns:1fr}}
+@media (max-width:900px){nav ul{display:none}.graphwrap{grid-template-columns:1fr}}
+@media (max-width:760px){.hero .in{grid-template-columns:1fr;min-height:0}.portrait{justify-self:start;max-width:300px}.dial{left:auto;right:-12px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.projects,.two,.cta{grid-template-columns:1fr}.fig{display:none}}
+@media (prefers-reduced-motion:reduce){.seclead .ln,.seclead .hd,.seclead span{animation:none;stroke-dashoffset:0}.seclead span{color:var(--muted);background:none}html{scroll-behavior:auto}.shot img,.project,.btn{transition:none}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<nav><div class="in">
+  <a class="logo" href="#top">Anton<i>.</i></a>
+  <ul><li><a href="#projekte" data-i="nav_p">Projekte</a></li><li><a href="#erfahrung" data-i="nav_e">Erfahrung</a></li><li><a href="#kenntnisse" data-i="nav_s">Kenntnisse</a></li><li><a href="#kontakt" data-i="nav_c">Kontakt</a></li></ul>
+  <div class="tools">
+    <div class="seg" id="langs" role="group" aria-label="Sprache">
+      <button data-l="de">DE</button><button data-l="en">EN</button><button data-l="fr">FR</button><button data-l="uk">UA</button><button data-l="ru">RU</button>
+    </div>
+    <button class="icon" id="themeBtn" aria-label="Theme"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+  </div>
+</div></nav>
+
+<header class="hero band" id="top">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="in">
+    <div>
+      <span class="tag"><b></b><span data-i="tag">Offen für Minijob, Teilzeit und Vollzeit · Dortmund</span></span>
+      <h1>Anton Zinchenko<span data-i="role">Webdesign und Frontend</span></h1>
+      <p class="lead" data-i="lead">Ich gestalte und programmiere Websites von Grund auf: Landingpages, Unternehmensseiten und Online-Shops, schnell, responsiv und auf das Ziel des Kunden ausgerichtet. Geben Sie mir eine Probeaufgabe, ich zeige Ihnen gerne, was ich kann.</p>
+      <div class="btns">
+        <a class="btn pri mag" href="Lebenslauf_Anton_Zinchenko.pdf" download data-i="b_cv">Lebenslauf (PDF)</a>
+        <a class="btn mag" href="#kontakt" data-i="b_ct">Kontakt aufnehmen</a>
+      </div>
+    </div>
+    <div class="portrait">
+      <img src="anton.jpg" alt="Anton Zinchenko">
+      <div class="dial"><b data-i="d1">Probeaufgabe?</b><span data-i="d2">Gerne, kurzfristig.</span></div>
+      <div class="secwrap"><div class="seclead"><svg viewBox="0 0 72 52" width="58" height="42" aria-hidden="true"><path class="ln" pathLength="1" d="M4 10 C 18 2, 34 4, 35 16 C 36 27, 22 28, 23 19 C 24 10, 42 11, 50 24 C 54 31, 55 37, 54 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path class="hd" pathLength="1" d="M46 37 L54 45 L61 36" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i="seclead">Hier mit der Maus entlangfahren</span></div><div class="secret" id="secret" aria-hidden="true"><span data-i="sec">Drücke: ↑ ↑ ↓ ↓ ← → ← → B A</span></div></div>
+    </div>
+  </div>
+  <div class="in"><div class="stats">
+    <div class="stat"><b data-c="2022">2022</b><span data-i="s1">eigene Webprojekte seit</span></div>
+    <div class="stat"><b data-c="9">9</b><span data-i="s2">Mitarbeiter im Team geleitet</span></div>
+    <div class="stat"><b data-c="350">350</b><span data-i="s3">Mitarbeiter im letzten Unternehmen</span></div>
+    <div class="stat"><b>3+1</b><span data-i="s4">Sprachen: Ukrainisch, Russisch, Englisch + Deutsch lerne ich</span></div>
+  </div></div>
+</header>
+
+<section class="band" id="projekte"><div class="in">
+  <h2 data-i="p_h">Projekte</h2>
+  <p class="sub" data-i="p_sub">Konzeptprojekte, umgesetzt wie für echte Kunden: Marke, Struktur, Design und Code. Beide Websites sind live und funktionieren auf allen Geräten.</p>
+  <div class="projects">
+    <a class="project tilt" href="https://zinchenkoanton11.github.io/obsmazhka/" target="_blank" rel="noopener">
+      <div class="shot"><img src="obsmazhka.jpg" alt="obsmazhka"></div>
+      <div class="pbody"><h3 data-i="p1t">Kaffeerösterei „obsmazhka“</h3><p data-i="p1d">Marke, Landingpage und Online-Shop: Produktkatalog mit Filtern, Produktseiten, Warenkorb, Abo und Bestellablauf.</p>
+      <div class="chips"><span>e-commerce</span><span>branding</span><span>html/css/js</span><span>mobile-first</span></div>
+      <p class="more" data-i="live">Live ansehen →</p></div>
+    </a>
+    <a class="project tilt" href="https://zinchenkoanton11.github.io/catarsis/" target="_blank" rel="noopener">
+      <div class="shot"><img src="catarsis.jpg" alt="CATARSIS"></div>
+      <div class="pbody"><h3>CATARSIS</h3><p data-i="p2d">Website eines Frauenclubs als Hochglanzmagazin: Scroll-Storytelling, Animationen, eigene SVG-Illustrationen.</p>
+      <div class="chips"><span>concept</span><span>animation</span><span>storytelling</span><span>a11y</span></div>
+      <p class="more" data-i="live">Live ansehen →</p></div>
+    </a>
+  </div>
+</div></section>
+
+<section class="band" id="erfahrung"><div class="in">
+  <h2 data-i="e_h">Erfahrung</h2>
+  <p class="sub" data-i="e_sub">Webentwicklung als Freelancer und mehrere Jahre Verantwortung in einem internationalen Unternehmen.</p>
+  <div class="tl" id="tl"><div id="tlfill"></div>
+    <div class="job"><div class="when"><span>2022 – </span><span data-i="now">heute</span></div>
+      <h3 data-i="j1t">Freelance Webdesigner und Frontend-Entwickler</h3>
+      <div class="where" data-i="j1w">Selbstständig, remote · seit 2026 Aufträge über Fiverr und Freelancehunt</div>
+      <ul><li data-i="j1a">Landingpages, Unternehmensseiten und Online-Shops vom Entwurf bis zur Veröffentlichung</li><li data-i="j1b">Fehlerbehebung: mobile Darstellung, Layouts, Formulare, Ladezeit</li><li data-i="j1c">Hosting auf GitHub Pages und Netlify, Domains und Kontaktformulare</li></ul></div>
+    <div class="job"><div class="when">2021 – 2026</div>
+      <h3 data-i="j2t">Internationales Studio für Foto- und Videobearbeitung</h3>
+      <div class="where" data-i="j2w">Kyjiw und Lwiw · rund 350 Mitarbeiter, überwiegend internationale Auftraggeber</div>
+      <ul><li data-i="j2a">Leitung der Stammkundenbetreuung: Team aus 9 Mitarbeitern, Umsatzwachstum durch Upselling bei hoher Kundenzufriedenheit</li><li data-i="j2b">Sachbearbeiter für Dokumentenverwaltung: einziger Mitarbeiter in dieser Funktion für beide Standorte</li><li data-i="j2c">Einstieg als Video- und Fotobearbeiter für internationale Kundenaufträge</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="kenntnisse"><div class="in">
+  <h2 data-i="s_h">Kenntnisse</h2>
+  <p class="sub" data-i="s_sub">Schwerpunkt ist sauberes HTML, CSS und JavaScript. Für jedes Projekt wähle ich die passenden Werkzeuge.</p>
+  <div class="graphwrap">
+    <div class="fig" id="gfig"><canvas id="graph" aria-label="Kenntnisse als Graph"></canvas><span class="hint" data-i="drag">Knoten mit der Maus ziehen</span></div>
+    <div class="skilllist" id="sklist"></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="in two">
+  <div class="box"><h3 data-i="l_h">Sprachen</h3>
+    <div class="row"><span data-i="l1">Ukrainisch, Russisch</span><span data-i="l1v">Muttersprache</span></div>
+    <div class="row"><span data-i="l2">Englisch</span><span data-i="l2v">gute Kenntnisse, im Gespräch sicher</span></div>
+    <div class="row"><span data-i="l3">Deutsch</span><span data-i="l3v">lerne ich: Integrationskurs, Modul 2</span></div>
+  </div>
+  <div class="box"><h3 data-i="a_h">Ausbildung</h3>
+    <div class="row"><span data-i="a1">Bachelor Wirtschaftswissenschaften, KNUBA (Fernstudium)</span><span>2023 – 2027</span></div>
+    <div class="row"><span data-i="a2">Internationale Wirtschaft, KNEU · 3 Studienjahre, dann Wechsel an die KNUBA</span><span>2020 – 2023</span></div>
+    <div class="row"><span data-i="a3">Webdesign und Programmierung, IT STEP Academy · durch den Krieg unterbrochen, Kurse danach eingestellt</span><span>2021 – 2022</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="kontakt"><div class="in"><div class="cta">
+  <div>
+    <h2 data-i="c_h">Lassen Sie uns sprechen</h2>
+    <p data-i="c_p">Gerne vor Ort im Ruhrgebiet oder remote. Eine Probeaufgabe erledige ich kurzfristig.</p>
+    <div class="btns"><a class="btn pri mag" href="mailto:zinchenko.anton.ig@gmail.com" data-i="c_m">E-Mail schreiben</a><a class="btn mag" href="Lebenslauf_Anton_Zinchenko.pdf" download data-i="b_cv">Lebenslauf (PDF)</a></div>
+  </div>
+  <div class="contacts">
+    <a href="tel:+491714751019">+49 171 4751019</a>
+    <a href="mailto:zinchenko.anton.ig@gmail.com">zinchenko.anton.ig@gmail.com</a>
+    <a href="https://github.com/ZinchenkoAnton11" target="_blank" rel="noopener">github.com/ZinchenkoAnton11</a>
+    <span>Dortmund</span>
+  </div>
+</div></div></section>
+
+<footer><span data-i="foot">Gestaltet und programmiert von Anton Zinchenko.</span> <span data-i="tip">Tipp: drücke</span> <kbd data-i="key">^</kbd></footer>
+
+<div id="term" hidden><header><i></i><i></i><i></i><span class="tt">anton@cv</span><button id="tclose" type="button" aria-label="close">✕ <small>Esc</small></button></header><div id="tout"></div><form id="tin"><span>anton@cv:~$</span><input id="tcmd" autocomplete="off" spellcheck="false" aria-label="command"></form></div>
+
+<div id="egg" hidden><div class="eggin">
+  <div class="eggbadge">★</div>
+  <h2 data-i="eg_h">Gefunden!</h2>
+  <p data-i="eg_p">Sie haben das versteckte Easter Egg entdeckt. Dafür erstelle ich Ihrem Unternehmen eine Landingpage kostenlos. Schicken Sie mir einfach diesen Code per E-Mail.</p>
+  <div class="eggcode" id="eggcode">AZ-000000</div>
+  <div class="btns" style="justify-content:center"><a class="btn pri" id="eggmail" href="mailto:zinchenko.anton.ig@gmail.com" data-i="eg_b">Code per E-Mail senden</a><button class="btn" id="eggx" type="button" data-i="eg_x">Schließen</button></div>
+  <p class="eggsmall" data-i="eg_s">Ein Code pro Unternehmen. Umfang und Termin stimmen wir gemeinsam ab. Die fertige Seite darf ich in mein Portfolio aufnehmen.</p>
+</div></div>
+<div id="ru" hidden><div class="ruin">
+  <div class="rulang" role="group" aria-label="Мова статті"><button data-rl="uk" aria-pressed="true">UA</button><button data-rl="en" aria-pressed="false">EN</button><button data-rl="de" aria-pressed="false">DE</button><button data-rl="fr" aria-pressed="false">FR</button></div>
+  <img src="sticker.jpg" alt="">
+  <h2 data-r="h">Серйозно?</h2>
+  <p class="rulead" data-r="lead">Російської версії тут немає і не буде. Путін — воєнний злочинець і кровопивця. 17 березня 2023 року Міжнародний кримінальний суд видав ордер на його арешт (<a href="https://www.icc-cpi.int/news/situation-ukraine-icc-judges-issue-arrest-warrants-against-vladimir-vladimirovich-putin-and" target="_blank" rel="noopener">МКС</a>).</p>
+  <h3 data-r="h3">Вони не мовчать</h3>
+  <div class="people">
+    <a class="person" href="https://www.pravda.com.ua/eng/news/2025/09/2/7529013/" target="_blank" rel="noopener"><span class="av">FM</span><div><b data-r="n1">Фрідріх Мерц</b><small data-r="r1">Федеральний канцлер Німеччини</small><p data-r="q1">У вересні 2025 року назвав Путіна «можливо, найтяжчим воєнним злочинцем нашого часу».</p></div></a>
+    <a class="person" href="https://www.t-online.de/nachrichten/ausland/id_91727902/steinmeier-appelliert-an-putin-stoppen-sie-den-wahnsinn-.html" target="_blank" rel="noopener"><span class="av">FS</span><div><b data-r="n2">Франк-Вальтер Штайнмаєр</b><small data-r="r2">Федеральний президент Німеччини</small><p data-r="q2">Звернувся до Путіна напряму: «Зупиніть це божевілля».</p></div></a>
+    <a class="person" href="https://www.abgeordnetenwatch.de/profile/marie-agnes-strack-zimmermann/fragen-antworten/sie-beschuldigen-putin-als-kriegsverbrecher-wie-wuerden-sie-die-einschaetzung-der-ehemaligen" target="_blank" rel="noopener"><span class="av">MS</span><div><b data-r="n3">Марі-Агнес Штрак-Ціммерман</b><small data-r="r3">Політикиня, депутатка Європарламенту</small><p data-r="q3">Відкрито називає Путіна воєнним злочинцем і виступає за підтримку України зброєю.</p></div></a>
+    <a class="person" href="https://www.zdfheute.de/politik/deutschland/russland-anklage-mottowagen-karnevalist-tilly-100.html" target="_blank" rel="noopener"><span class="av">JT</span><div><b data-r="n4">Жак Тіллі</b><small data-r="r4">Скульптор, Дюссельдорф</small><p data-r="q4">Роками висміює Путіна на карнавальних платформах. Москва відкрила проти нього кримінальну справу, а він продовжує.</p></div></a>
+    <a class="person" href="https://www.bundesregierung.de/breg-de/service/newsletter-und-abos/bulletin/regierungserklaerung-von-bundeskanzler-olaf-scholz-2008606" target="_blank" rel="noopener"><span class="av">OS</span><div><b data-r="n5">Олаф Шольц</b><small data-r="r5">Федеральний канцлер Німеччини 2021–2025</small><p data-r="q5">У промові «Zeitenwende» 27 лютого 2022 року засудив напад Путіна і оголосив про переозброєння Німеччини.</p></div></a>
+    <a class="person" href="https://www.lto.de/recht/nachrichten/n/baerbock-pocht-auf-umsetzung-des-internationalen-haftbefehls-gegen-putin-istgh" target="_blank" rel="noopener"><span class="av">AB</span><div><b data-r="n6">Анналена Бербок</b><small data-r="r6">Міністерка закордонних справ Німеччини 2021–2025</small><p data-r="q6">Вимагала виконати ордер МКС на арешт Путіна: «Ніхто не стоїть над міжнародним гуманітарним правом».</p></div></a>
+    <a class="person" href="https://www.zdfheute.de/politik/deutschland/pistorius-verteidigungsminister-ukraine-krieg-saktionen-interview-100.html" target="_blank" rel="noopener"><span class="av">BP</span><div><b data-r="n7">Борис Пісторіус</b><small data-r="r7">Міністр оборони Німеччини</small><p data-r="q7">Прямо каже, що Путін «взагалі не хоче домовлятися», і виступає за посилення підтримки України.</p></div></a>
+    <a class="person" href="https://www.tagesspiegel.de/politik/wer-bei-einer-militarischen-vergewaltigung-zuschaut-macht-sich-schuldig-8018524.html" target="_blank" rel="noopener"><span class="av">RH</span><div><b data-r="n8">Роберт Габек</b><small data-r="r8">Віцеканцлер Німеччини 2021–2025</small><p data-r="q8">«Хто спостерігає за військовим ґвалтуванням, той сам стає винним» — про обов'язок допомагати Україні.</p></div></a>
+    <a class="person" href="https://www.news.de/politik/857576701/roderich-kiesewetter-fordert-krieg-nach-russland-tragen-kritik-an-aussagen-von-cdu-politiker-zu-ukraine-krieg-wladimir-putin/1/" target="_blank" rel="noopener"><span class="av">RK</span><div><b data-r="n9">Родеріх Кізеветтер</b><small data-r="r9">Депутат Бундестагу, ХДС</small><p data-r="q9">Один із найжорсткіших критиків Путіна в Бундестазі, вимагає значно більшої військової допомоги Україні.</p></div></a>
+    <a class="person" href="https://web.de/magazine/politik/anton-hofreiter-linke-position-ukraine-stark-unterstuetzen-36830146" target="_blank" rel="noopener"><span class="av">AH</span><div><b data-r="n10">Антон Гофрайтер</b><small data-r="r10">Депутат Бундестагу, Зелені</small><p data-r="q10">Від перших днів вторгнення наполягає на постачанні Україні важкої зброї.</p></div></a>
+    <a class="person" href="https://www.profil.at/kultur/campino-von-die-toten-hosen-putin-hat-alles-erreicht-was-er-verhindern-wollte/402013704" target="_blank" rel="noopener"><span class="av">CA</span><div><b data-r="n11">Кампіно</b><small data-r="r11">Фронтмен Die Toten Hosen</small><p data-r="q11">Публічно засуджує війну: «Путін досяг усього, чому хотів запобігти».</p></div></a>
+    <a class="person" href="https://www.blick.ch/ausland/ex-box-champ-wladimir-klitschko-warnt-vor-russlands-praesident-putin-macht-es-wie-hitler-id20850175.html" target="_blank" rel="noopener"><span class="av">WK</span><div><b data-r="n12">Володимир Кличко</b><small data-r="r12">Український боксер, чемпіон світу</small><p data-r="q12">Роками говорить про це і в німецьких медіа: «Путін діє як Гітлер».</p></div></a>
+  </div>
+  <p class="nophoto" data-r="np">Фотографії людей тут свідомо не використовуються: на знімки діють авторські права фотографів і агентств, а також право кожної людини на власне зображення. Це не лінь, а принцип. Кожне ім'я веде на джерело.</p>
+  <p class="rugo" data-r="go">Перейти до сайту:</p>
+  <div class="rubtns"><button class="btn" data-l="uk">Українська</button><button class="btn" data-l="en">English</button><button class="btn" data-l="de">Deutsch</button></div>
+</div></div>
+
+<script>
+{
+const T={
+en:{nav_p:"Projects",nav_e:"Experience",nav_s:"Skills",nav_c:"Contact",tag:"Open to mini-job, part-time and full-time · Dortmund",role:"Web design and frontend",lead:"I design and build websites from scratch: landing pages, company sites and online shops, fast, responsive and focused on the client's goal. Give me a test task and I will show you what I can do.",b_cv:"CV (PDF)",b_ct:"Get in touch",d1:"Test task?",d2:"Gladly, at short notice.",s1:"own web projects since",s2:"people led in my team",s3:"employees at my last company",s4:"languages: Ukrainian, Russian, English + learning German",p_h:"Projects",p_sub:"Concept projects built as if for real clients: brand, structure, design and code. Both sites are live and work on every device.",p1t:"Coffee roastery “obsmazhka”",p1d:"Brand, landing page and online shop: product catalogue with filters, product pages, cart, subscription and checkout.",p2d:"A women's club website styled as a glossy magazine: scroll storytelling, animations, custom SVG illustrations.",live:"View live →",e_h:"Experience",e_sub:"Freelance web development and several years of responsibility at an international company.",now:"today",j1t:"Freelance web designer and frontend developer",j1w:"Self-employed, remote · client work via Fiverr and Freelancehunt since 2026",j1a:"Landing pages, company sites and online shops from first draft to launch",j1b:"Bug fixing: mobile layout, grids, forms, loading speed",j1c:"Hosting on GitHub Pages and Netlify, domains and contact forms",j2t:"International photo and video editing studio",j2w:"Kyiv and Lviv · about 350 employees, mostly international clients",j2a:"Head of the key account team: 9 people, revenue growth through upselling with high client satisfaction",j2b:"Records clerk: the only person in this role for both offices",j2c:"Started as video and photo editor for international client orders",s_h:"Skills",s_sub:"My core is clean HTML, CSS and JavaScript. For every project I pick the right tools.",drag:"Drag the nodes with your mouse",l_h:"Languages",l1:"Ukrainian, Russian",l1v:"native",l2:"English",l2v:"good, confident in conversation",l3:"German",l3v:"learning: integration course, module 2",a_h:"Education",a1:"Bachelor in Economics, KNUBA (distance learning)",a2:"International Economics, KNEU · 3 years, then transferred to KNUBA",a3:"Web design and programming, IT STEP Academy · interrupted by the war, the courses were later closed",c_h:"Let's talk",c_p:"On site in the Ruhr area or remote. I can do a test task at short notice.",c_m:"Send an email",foot:"Designed and built by Anton Zinchenko.",tip:"Tip: press",key:"~",seclead:"Move your cursor along here",sec:"Press: ↑ ↑ ↓ ↓ ← → ← → B A",eg_h:"Found it!",eg_p:"You discovered the hidden easter egg. As a reward I will build your company a landing page for free. Just email me this code.",eg_b:"Email the code",eg_x:"Close",eg_s:"One code per company. We agree on scope and timing together. I may show the finished page in my portfolio."},
+fr:{nav_p:"Projets",nav_e:"Expérience",nav_s:"Compétences",nav_c:"Contact",tag:"Disponible en mini-job, temps partiel ou plein · Dortmund",role:"Webdesign et frontend",lead:"Je conçois et développe des sites web de A à Z : landing pages, sites d'entreprise et boutiques en ligne, rapides, responsives et orientés vers l'objectif du client. Confiez-moi un test, je vous montrerai ce que je sais faire.",b_cv:"CV (PDF)",b_ct:"Me contacter",d1:"Un test ?",d2:"Avec plaisir, rapidement.",s1:"projets web personnels depuis",s2:"personnes encadrées",s3:"salariés dans ma dernière entreprise",s4:"langues : ukrainien, russe, anglais + j'apprends l'allemand",p_h:"Projets",p_sub:"Des projets conceptuels réalisés comme pour de vrais clients : marque, structure, design et code. Les deux sites sont en ligne et fonctionnent sur tous les écrans.",p1t:"Torréfaction « obsmazhka »",p1d:"Marque, landing page et boutique en ligne : catalogue avec filtres, fiches produit, panier, abonnement et commande.",p2d:"Le site d'un club de femmes conçu comme un magazine : narration au défilement, animations, illustrations SVG originales.",live:"Voir en ligne →",e_h:"Expérience",e_sub:"Développement web en freelance et plusieurs années de responsabilités dans une entreprise internationale.",now:"aujourd'hui",j1t:"Webdesigner et développeur frontend freelance",j1w:"Indépendant, à distance · missions via Fiverr et Freelancehunt depuis 2026",j1a:"Landing pages, sites d'entreprise et boutiques en ligne, de la maquette à la mise en ligne",j1b:"Corrections : affichage mobile, mises en page, formulaires, vitesse",j1c:"Hébergement sur GitHub Pages et Netlify, domaines et formulaires de contact",j2t:"Studio international de retouche photo et vidéo",j2w:"Kyiv et Lviv · environ 350 salariés, clients majoritairement internationaux",j2a:"Responsable du service clients fidèles : équipe de 9 personnes, hausse du chiffre d'affaires par la vente additionnelle avec une forte satisfaction client",j2b:"Gestionnaire de documents : seule personne à ce poste pour les deux sites",j2c:"Débuts comme monteur vidéo et retoucheur photo pour des clients internationaux",s_h:"Compétences",s_sub:"Mon socle : HTML, CSS et JavaScript propres. Pour chaque projet je choisis les bons outils.",drag:"Faites glisser les nœuds",l_h:"Langues",l1:"Ukrainien, russe",l1v:"langues maternelles",l2:"Anglais",l2v:"bon niveau, à l'aise à l'oral",l3:"Allemand",l3v:"en apprentissage : cours d'intégration, module 2",a_h:"Formation",a1:"Licence en économie, KNUBA (à distance)",a2:"Économie internationale, KNEU · 3 ans, puis transfert à la KNUBA",a3:"Webdesign et programmation, IT STEP Academy · interrompu par la guerre, cours ensuite fermés",c_h:"Parlons-en",c_p:"Sur place dans la Ruhr ou à distance. Je peux réaliser un test rapidement.",c_m:"Écrire un e-mail",foot:"Conçu et développé par Anton Zinchenko.",tip:"Astuce : appuyez sur",key:"²",seclead:"Passez la souris ici",sec:"Tapez : ↑ ↑ ↓ ↓ ← → ← → B A",eg_h:"Trouvé !",eg_p:"Vous avez découvert l\u2019easter egg caché. En récompense, je crée gratuitement une landing page pour votre entreprise. Envoyez-moi simplement ce code par e-mail.",eg_b:"Envoyer le code",eg_x:"Fermer",eg_s:"Un code par entreprise. Nous convenons ensemble du périmètre et des délais. Je peux présenter la page terminée dans mon portfolio."},
+uk:{nav_p:"Проєкти",nav_e:"Досвід",nav_s:"Навички",nav_c:"Контакт",tag:"Шукаю роботу: мініджоб, часткова або повна зайнятість · Дортмунд",role:"Вебдизайн і фронтенд",lead:"Проєктую і програмую сайти з нуля: лендинги, сайти компаній та інтернет-магазини, швидкі, адаптивні й під ціль клієнта. Дайте мені тестове завдання, і я покажу, що вмію.",b_cv:"Резюме (PDF)",b_ct:"Зв'язатися",d1:"Тестове?",d2:"Залюбки, швидко.",s1:"власні вебпроєкти з",s2:"людей у моїй команді",s3:"працівників в останній компанії",s4:"мови: українська, російська, англійська + вчу німецьку",p_h:"Проєкти",p_sub:"Концепт-проєкти, зроблені як для справжніх клієнтів: бренд, структура, дизайн і код. Обидва сайти живі й працюють на будь-якому пристрої.",p1t:"Обсмажувальня «обсмажка»",p1d:"Бренд, лендинг та інтернет-магазин: каталог з фільтрами, сторінки товарів, кошик, підписка й оформлення замовлення.",p2d:"Сайт жіночого клубу у вигляді глянцевого журналу: сторітелінг під час прокрутки, анімації, власні SVG-ілюстрації.",live:"Дивитися наживо →",e_h:"Досвід",e_sub:"Веброзробка на фрилансі та кілька років відповідальності в міжнародній компанії.",now:"сьогодні",j1t:"Фриланс вебдизайнер і фронтенд-розробник",j1w:"Самозайнятий, віддалено · з 2026 року замовлення через Fiverr і Freelancehunt",j1a:"Лендинги, сайти компаній та інтернет-магазини від макета до запуску",j1b:"Виправлення: мобільна версія, верстка, форми, швидкість",j1c:"Хостинг на GitHub Pages і Netlify, домени та форми зворотного зв'язку",j2t:"Міжнародна студія обробки фото та відео",j2w:"Київ і Львів · близько 350 працівників, переважно іноземні клієнти",j2a:"Керівник відділу постійних клієнтів: команда з 9 людей, зростання виручки завдяки допродажам без скарг клієнтів",j2b:"Діловод: єдиний на цій посаді для обох офісів",j2c:"Починав як відеомонтажер і фоторедактор для іноземних замовлень",s_h:"Навички",s_sub:"Основа — чистий HTML, CSS і JavaScript. Під кожен проєкт обираю відповідні інструменти.",drag:"Перетягуй вузли мишкою",l_h:"Мови",l1:"Українська, російська",l1v:"рідні",l2:"Англійська",l2v:"добре, впевнено спілкуюсь",l3:"Німецька",l3v:"вчу: інтеграційний курс, модуль 2",a_h:"Освіта",a1:"Бакалавр економіки, КНУБА (заочно)",a2:"Міжнародна економіка, КНЕУ · 3 роки, потім перевід до КНУБА",a3:"Вебдизайн і програмування, IT STEP Academy · перервано через війну, курси потім закрилися",c_h:"Поговорімо",c_p:"На місці в Рурі або віддалено. Тестове завдання зроблю швидко.",c_m:"Написати e-mail",foot:"Спроєктовано й запрограмовано Антоном Зінченком.",tip:"Порада: натисни",key:"'",seclead:"Проведи тут курсором",sec:"Натисни: ↑ ↑ ↓ ↓ ← → ← → B A",eg_h:"Знайдено!",eg_p:"Ви знайшли приховану пасхалку. За це я безкоштовно зроблю лендинг для вашої компанії. Просто надішліть мені цей код на e-mail.",eg_b:"Надіслати код",eg_x:"Закрити",eg_s:"Один код на компанію. Обсяг і терміни узгодимо разом. Готовий сайт я можу додати до свого портфоліо."}
+};
+const D={};document.querySelectorAll('[data-i]').forEach(e=>{D[e.dataset.i]=e.textContent});T.de=D;
+const SK={
+de:[["Webentwicklung","HTML5, CSS3, JavaScript, Responsive, SVG"],["Frameworks","React, Next.js, Vue, TypeScript, Tailwind"],["CMS und Shops","WordPress, Elementor, WooCommerce, Shopify, Tilda"],["Backend","Node.js, PHP, MySQL, Firebase, REST-APIs"],["Design","Figma, Photoshop, Canva, UI/UX"],["Marketing und KI","SEO, Google Analytics, Claude, ChatGPT"]],
+en:[["Web development","HTML5, CSS3, JavaScript, responsive, SVG"],["Frameworks","React, Next.js, Vue, TypeScript, Tailwind"],["CMS and shops","WordPress, Elementor, WooCommerce, Shopify, Tilda"],["Backend","Node.js, PHP, MySQL, Firebase, REST APIs"],["Design","Figma, Photoshop, Canva, UI/UX"],["Marketing and AI","SEO, Google Analytics, Claude, ChatGPT"]],
+fr:[["Développement web","HTML5, CSS3, JavaScript, responsive, SVG"],["Frameworks","React, Next.js, Vue, TypeScript, Tailwind"],["CMS et boutiques","WordPress, Elementor, WooCommerce, Shopify, Tilda"],["Backend","Node.js, PHP, MySQL, Firebase, API REST"],["Design","Figma, Photoshop, Canva, UI/UX"],["Marketing et IA","SEO, Google Analytics, Claude, ChatGPT"]],
+uk:[["Веброзробка","HTML5, CSS3, JavaScript, адаптив, SVG"],["Фреймворки","React, Next.js, Vue, TypeScript, Tailwind"],["CMS і магазини","WordPress, Elementor, WooCommerce, Shopify, Tilda"],["Бекенд","Node.js, PHP, MySQL, Firebase, REST API"],["Дизайн","Figma, Photoshop, Canva, UI/UX"],["Маркетинг і ШІ","SEO, Google Analytics, Claude, ChatGPT"]]};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const ru=document.getElementById('ru');
+let lang='de',eggOn=false;
+/* RU page: article-only language switch */
+const RT={"en": {"h": "Seriously?", "lead": "There is no Russian version here and there never will be. Putin is a war criminal and a bloodsucker. On 17 March 2023 the International Criminal Court issued a warrant for his arrest (<a href=\"https://www.icc-cpi.int/news/situation-ukraine-icc-judges-issue-arrest-warrants-against-vladimir-vladimirovich-putin-and\" target=\"_blank\" rel=\"noopener\">ICC</a>).", "h3": "They are not silent", "n1": "Friedrich Merz", "r1": "Federal Chancellor of Germany", "q1": "In September 2025 he called Putin “perhaps the most serious war criminal of our time”.", "n2": "Frank-Walter Steinmeier", "r2": "Federal President of Germany", "q2": "Addressed Putin directly: “Stop this madness.”", "n3": "Marie-Agnes Strack-Zimmermann", "r3": "Politician, Member of the European Parliament", "q3": "Openly calls Putin a war criminal and argues for arming Ukraine.", "n4": "Jacques Tilly", "r4": "Sculptor, Düsseldorf", "q4": "Has mocked Putin on carnival floats for years. Moscow opened a criminal case against him, and he carries on.", "n5": "Olaf Scholz", "r5": "Federal Chancellor of Germany 2021–2025", "q5": "In his “Zeitenwende” speech on 27 February 2022 he condemned Putin’s attack and announced Germany’s rearmament.", "n6": "Annalena Baerbock", "r6": "German Foreign Minister 2021–2025", "q6": "Demanded that the ICC arrest warrant for Putin be enforced: “No one stands above international humanitarian law.”", "n7": "Boris Pistorius", "r7": "German Minister of Defence", "q7": "Says plainly that Putin “does not want to negotiate at all” and calls for stronger support for Ukraine.", "n8": "Robert Habeck", "r8": "Vice-Chancellor of Germany 2021–2025", "q8": "“Whoever watches a military rape becomes guilty” — on the duty to help Ukraine.", "n9": "Roderich Kiesewetter", "r9": "Member of the Bundestag, CDU", "q9": "One of Putin’s fiercest critics in the Bundestag, demands far more military aid for Ukraine.", "n10": "Anton Hofreiter", "r10": "Member of the Bundestag, Greens", "q10": "Has insisted on heavy weapons for Ukraine since the first days of the invasion.", "n11": "Campino", "r11": "Frontman of Die Toten Hosen", "q11": "Publicly condemns the war: “Putin has achieved everything he wanted to prevent.”", "n12": "Wladimir Klitschko", "r12": "Ukrainian boxer, world champion", "q12": "Has been saying it for years, in German media too: “Putin is acting like Hitler.”", "np": "Photos of people are deliberately not used here: the pictures are protected by the copyright of photographers and agencies, and everyone has the right to their own image. This is not laziness, it is a principle. Every name links to its source.", "go": "Go to the site:"}, "de": {"h": "Im Ernst?", "lead": "Eine russische Version gibt es hier nicht und wird es nie geben. Putin ist ein Kriegsverbrecher und Blutsauger. Am 17. März 2023 hat der Internationale Strafgerichtshof Haftbefehl gegen ihn erlassen (<a href=\"https://www.icc-cpi.int/news/situation-ukraine-icc-judges-issue-arrest-warrants-against-vladimir-vladimirovich-putin-and\" target=\"_blank\" rel=\"noopener\">IStGH</a>).", "h3": "Sie schweigen nicht", "n1": "Friedrich Merz", "r1": "Bundeskanzler", "q1": "Nannte Putin im September 2025 „den vielleicht schwersten Kriegsverbrecher unserer Zeit“.", "n2": "Frank-Walter Steinmeier", "r2": "Bundespräsident", "q2": "Wandte sich direkt an Putin: „Stoppen Sie den Wahnsinn.“", "n3": "Marie-Agnes Strack-Zimmermann", "r3": "Politikerin, Mitglied des Europäischen Parlaments", "q3": "Nennt Putin offen einen Kriegsverbrecher und setzt sich für Waffenlieferungen an die Ukraine ein.", "n4": "Jacques Tilly", "r4": "Bildhauer, Düsseldorf", "q4": "Verspottet Putin seit Jahren auf Karnevalswagen. Moskau hat ein Strafverfahren gegen ihn eröffnet, und er macht weiter.", "n5": "Olaf Scholz", "r5": "Bundeskanzler 2021–2025", "q5": "Verurteilte in seiner „Zeitenwende“-Rede am 27. Februar 2022 Putins Angriff und kündigte die Aufrüstung Deutschlands an.", "n6": "Annalena Baerbock", "r6": "Bundesaußenministerin 2021–2025", "q6": "Forderte die Vollstreckung des IStGH-Haftbefehls gegen Putin: „Niemand steht über dem humanitären Völkerrecht.“", "n7": "Boris Pistorius", "r7": "Bundesverteidigungsminister", "q7": "Sagt klar, dass Putin „überhaupt nicht verhandeln will“, und fordert mehr Unterstützung für die Ukraine.", "n8": "Robert Habeck", "r8": "Vizekanzler 2021–2025", "q8": "„Wer bei einer militärischen Vergewaltigung zuschaut, macht sich schuldig“ — über die Pflicht, der Ukraine zu helfen.", "n9": "Roderich Kiesewetter", "r9": "Bundestagsabgeordneter, CDU", "q9": "Einer der schärfsten Putin-Kritiker im Bundestag, fordert deutlich mehr Militärhilfe für die Ukraine.", "n10": "Anton Hofreiter", "r10": "Bundestagsabgeordneter, Grüne", "q10": "Drängt seit den ersten Tagen der Invasion auf die Lieferung schwerer Waffen an die Ukraine.", "n11": "Campino", "r11": "Frontmann der Toten Hosen", "q11": "Verurteilt den Krieg öffentlich: „Putin hat alles erreicht, was er verhindern wollte.“", "n12": "Wladimir Klitschko", "r12": "Ukrainischer Boxer, Weltmeister", "q12": "Sagt es seit Jahren, auch in deutschen Medien: „Putin macht es wie Hitler.“", "np": "Fotos der Personen werden hier bewusst nicht verwendet: Für die Bilder gelten die Urheberrechte von Fotografen und Agenturen sowie das Recht am eigenen Bild. Das ist keine Faulheit, sondern Prinzip. Jeder Name führt zur Quelle.", "go": "Zur Website:"}, "fr": {"h": "Sérieusement ?", "lead": "Il n’y a pas de version russe ici et il n’y en aura jamais. Poutine est un criminel de guerre et un buveur de sang. Le 17 mars 2023, la Cour pénale internationale a émis un mandat d’arrêt contre lui (<a href=\"https://www.icc-cpi.int/news/situation-ukraine-icc-judges-issue-arrest-warrants-against-vladimir-vladimirovich-putin-and\" target=\"_blank\" rel=\"noopener\">CPI</a>).", "h3": "Ils ne se taisent pas", "n1": "Friedrich Merz", "r1": "Chancelier fédéral d’Allemagne", "q1": "En septembre 2025, il a qualifié Poutine de « peut-être le pire criminel de guerre de notre époque ».", "n2": "Frank-Walter Steinmeier", "r2": "Président fédéral d’Allemagne", "q2": "S’est adressé directement à Poutine : « Arrêtez cette folie. »", "n3": "Marie-Agnes Strack-Zimmermann", "r3": "Femme politique, députée européenne", "q3": "Qualifie ouvertement Poutine de criminel de guerre et défend les livraisons d’armes à l’Ukraine.", "n4": "Jacques Tilly", "r4": "Sculpteur, Düsseldorf", "q4": "Ridiculise Poutine depuis des années sur des chars de carnaval. Moscou a ouvert une procédure pénale contre lui, et il continue.", "n5": "Olaf Scholz", "r5": "Chancelier fédéral d’Allemagne 2021–2025", "q5": "Dans son discours « Zeitenwende » du 27 février 2022, il a condamné l’attaque de Poutine et annoncé le réarmement de l’Allemagne.", "n6": "Annalena Baerbock", "r6": "Ministre allemande des Affaires étrangères 2021–2025", "q6": "A exigé l’exécution du mandat d’arrêt de la CPI : « Personne n’est au-dessus du droit international humanitaire. »", "n7": "Boris Pistorius", "r7": "Ministre allemand de la Défense", "q7": "Dit clairement que Poutine « ne veut pas du tout négocier » et plaide pour un soutien renforcé à l’Ukraine.", "n8": "Robert Habeck", "r8": "Vice-chancelier d’Allemagne 2021–2025", "q8": "« Celui qui regarde un viol militaire se rend coupable » — sur le devoir d’aider l’Ukraine.", "n9": "Roderich Kiesewetter", "r9": "Député au Bundestag, CDU", "q9": "L’un des critiques les plus sévères de Poutine au Bundestag, réclame bien plus d’aide militaire pour l’Ukraine.", "n10": "Anton Hofreiter", "r10": "Député au Bundestag, Verts", "q10": "Exige depuis les premiers jours de l’invasion la livraison d’armes lourdes à l’Ukraine.", "n11": "Campino", "r11": "Chanteur de Die Toten Hosen", "q11": "Condamne publiquement la guerre : « Poutine a obtenu tout ce qu’il voulait empêcher. »", "n12": "Wladimir Klitschko", "r12": "Boxeur ukrainien, champion du monde", "q12": "Le répète depuis des années, aussi dans les médias allemands : « Poutine agit comme Hitler. »", "np": "Les photos des personnes ne sont volontairement pas utilisées : elles sont protégées par le droit d’auteur des photographes et des agences, ainsi que par le droit à l’image de chacun. Ce n’est pas de la paresse, c’est un principe. Chaque nom renvoie à sa source.", "go": "Aller au site :"}};
+RT.uk={};ru.querySelectorAll('[data-r]').forEach(e=>{RT.uk[e.dataset.r]=e.innerHTML});
+const RL={uk:'uk',en:'en',de:'de',fr:'fr'};
+function setRuLang(l){const d=RT[l];ru.querySelectorAll('[data-r]').forEach(e=>{if(d[e.dataset.r]!=null)e.innerHTML=d[e.dataset.r]});ru.lang=RL[l];ru.querySelectorAll('[data-rl]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.rl===l))}
+ru.addEventListener('click',e=>{const b=e.target.closest('[data-rl]');if(b)setRuLang(b.dataset.rl)});
+
+function setLang(l){
+  if(l==='ru'){ru.hidden=false;return}
+  ru.hidden=true;lang=l;document.documentElement.lang=l;store.set('lang',l);
+  const d=T[l];document.querySelectorAll('[data-i]').forEach(e=>{if(d[e.dataset.i])e.textContent=d[e.dataset.i]});
+  document.querySelectorAll('#langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+  if(!matchMedia('(pointer:fine)').matches){const tm={de:'Konsole öffnen:',en:'Open console:',fr:'Ouvrir la console :',uk:'Відкрити консоль:'};document.querySelector('[data-i=tip]').textContent=tm[l];document.querySelector('[data-i=key]').textContent='>_';const tl2={de:'Hier mit dem Finger entlangfahren',en:'Slide your finger along here',fr:'Glissez le doigt ici',uk:'Проведи тут пальцем'};document.querySelector('[data-i=seclead]').textContent=tl2[l]}
+  document.getElementById('sklist').innerHTML=SK[l].map(s=>'<div class="sk"><h3>'+s[0]+'</h3><div class="chips">'+s[1].split(', ').map(x=>'<span>'+x+'</span>').join('')+'</div></div>').join('');
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b)setLang(b.dataset.l)});
+setLang(store.get('lang')||'de');
+
+const root=document.documentElement;
+const th=store.get('theme');if(th)root.dataset.ui=th;
+const isDark=()=>getComputedStyle(root).colorScheme.trim()==='dark'||(getComputedStyle(root).colorScheme.includes('light dark')&&matchMedia('(prefers-color-scheme: dark)').matches);
+document.getElementById('themeBtn').onclick=()=>{root.dataset.ui=isDark()?'light':'dark';store.set('theme',root.dataset.ui);if(still)drawField();};
+
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const css=()=>getComputedStyle(document.body);
+
+/* scroll progress + timeline fill */
+const prog=document.getElementById('prog'),tl=document.getElementById('tl'),tf=document.getElementById('tlfill');
+function onScroll(){const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';const r=tl.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*.75-r.top)/r.height));tf.style.height=(still?1:p)*(r.height-12)+'px'}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* counters */
+if(!still){const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target,to=+el.dataset.c,from=to>1000?to-12:0,t0=performance.now();io.unobserve(el);const step=t=>{const k=Math.min(1,(t-t0)/1100),v=Math.round(from+(to-from)*(1-(1-k)**3));el.textContent=v;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});document.querySelectorAll('[data-c]').forEach(e=>io.observe(e))}
+
+/* tilt + magnetic */
+const fine=matchMedia('(pointer:fine)').matches;
+if(fine&&!still){
+  document.querySelectorAll('.tilt').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='rotateY('+x*8+'deg) rotateX('+(-y*8)+'deg) translateZ(0)'});c.addEventListener('pointerleave',()=>c.style.transform='')});
+  document.querySelectorAll('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform='translate('+(e.clientX-r.left-r.width/2)*.18+'px,'+(e.clientY-r.top-r.height/2)*.25+'px)'});b.addEventListener('pointerleave',()=>b.style.transform='')});
+}
+
+/* hero particle field: dots form a grid and flee the cursor */
+const cv=document.getElementById('field'),cx=cv.getContext('2d');let P=[],mx=-999,my=-999,W=0,H=0,dpr=1;
+function initField(){dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);P=[];const g=W<600?34:26;for(let y=g/2;y<H;y+=g)for(let x=g/2;x<W;x+=g)P.push({hx:x,hy:y,x,y,vx:0,vy:0});drawField()}
+function drawField(){const col=css().color;cx.clearRect(0,0,W,H);for(const p of P){const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);if(d<140&&!still){const f=(140-d)/140*2.2;p.vx+=dx/d*f;p.vy+=dy/d*f}const gx2=eggOn&&p.tx!=null?p.tx:p.hx,gy2=eggOn&&p.ty!=null?p.ty:p.hy;p.vx+=(gx2-p.x)*.06;p.vy+=(gy2-p.y)*.06;p.vx*=.82;p.vy*=.82;p.x+=p.vx;p.y+=p.vy;const off=eggOn&&p.tx!=null?9:Math.hypot(p.x-p.hx,p.y-p.hy);cx.fillStyle=off>3?'#ff4f00':col;cx.globalAlpha=off>3?.9:.16;cx.beginPath();cx.arc(p.x,p.y,off>3?2.2:1.3,0,7);cx.fill()}cx.globalAlpha=1;if(!still)requestAnimationFrame(drawField)}
+const heroEl=document.querySelector('.hero');heroEl.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});heroEl.addEventListener('pointerleave',()=>{mx=my=-999});
+const roF=new ResizeObserver(()=>{initField()});roF.observe(cv);
+
+/* skills force graph */
+const gc=document.getElementById('graph'),gx=gc.getContext('2d'),gfig=document.getElementById('gfig');
+const N=["HTML","CSS","JavaScript","TypeScript","React","Next.js","Vue","Tailwind","WordPress","WooCommerce","Shopify","Node.js","PHP","MySQL","Firebase","Figma","SEO","Analytics","Git","Claude"];
+const E=[[0,1],[0,2],[2,3],[2,4],[4,5],[2,6],[1,7],[0,8],[8,9],[8,12],[2,10],[2,11],[11,14],[12,13],[11,13],[15,1],[16,0],[16,17],[18,2],[19,2],[19,15],[7,4],[9,10]];
+const core=new Set([0,1,2]);let G=[],GW=0,GH=0,drag=null;
+function initGraph(){GW=gc.clientWidth;GH=gc.clientHeight;const r=Math.min(2,devicePixelRatio||1);gc.width=GW*r;gc.height=GH*r;gx.setTransform(r,0,0,r,0,0);if(!G.length){let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;G=N.map((n,i)=>({n,x:GW*(.2+.6*rnd()),y:GH*(.15+.7*rnd()),vx:0,vy:0}))}}
+function stepGraph(){for(let i=0;i<G.length;i++)for(let j=i+1;j<G.length;j++){const a=G[i],b=G[j];let dx=b.x-a.x,dy=b.y-a.y,d2=dx*dx+dy*dy+.01,f=2600/d2,d=Math.sqrt(d2);a.vx-=dx/d*f;a.vy-=dy/d*f;b.vx+=dx/d*f;b.vy+=dy/d*f}
+for(const[i,j]of E){const a=G[i],b=G[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,f=(d-95)*.012;a.vx+=dx/d*f;a.vy+=dy/d*f;b.vx-=dx/d*f;b.vy-=dy/d*f}
+for(const p of G){p.vx+=(GW/2-p.x)*.0018;p.vy+=(GH/2-p.y)*.0024;if(p!==drag){p.x+=p.vx;p.y+=p.vy}p.vx*=.86;p.vy*=.86;p.x=Math.max(46,Math.min(GW-46,p.x));p.y=Math.max(22,Math.min(GH-34,p.y))}}
+function drawGraph(){const s=css(),ink=s.color,fs=getComputedStyle(gfig),card=fs.backgroundColor,line=fs.borderTopColor;gx.clearRect(0,0,GW,GH);gx.strokeStyle=line;gx.lineWidth=1.5;for(const[i,j]of E){gx.beginPath();gx.moveTo(G[i].x,G[i].y);gx.lineTo(G[j].x,G[j].y);gx.stroke()}
+gx.font="500 13px 'Geist Mono',monospace";gx.textAlign='center';gx.textBaseline='middle';for(const[i,p]of G.entries()){const w=gx.measureText(p.n).width+18;gx.fillStyle=core.has(i)?'#ff4f00':card;gx.strokeStyle=core.has(i)?'#ff4f00':line;gx.beginPath();gx.roundRect(p.x-w/2,p.y-13,w,26,8);gx.fill();gx.stroke();gx.fillStyle=core.has(i)?'#fff':ink;gx.fillText(p.n,p.x,p.y+1)}}
+let gRun=0;function loopGraph(){stepGraph();drawGraph();if(!still||drag)gRun=requestAnimationFrame(loopGraph)}
+const roG=new ResizeObserver(()=>{if(!gc.clientWidth)return;initGraph();if(still){for(let k=0;k<300;k++)stepGraph();drawGraph()}else{cancelAnimationFrame(gRun);loopGraph()}});roG.observe(gc);
+const gp=e=>{const r=gc.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+gc.addEventListener('pointerdown',e=>{const[x,y]=gp(e);drag=G.find(p=>Math.abs(p.x-x)<46&&Math.abs(p.y-y)<15)||null;if(drag){gc.setPointerCapture(e.pointerId);gc.style.cursor='grabbing';if(still)loopGraph()}});
+gc.addEventListener('pointermove',e=>{if(!drag)return;const[x,y]=gp(e);drag.x=x;drag.y=y});
+addEventListener('pointerup',()=>{drag=null;gc.style.cursor='grab'});
+
+/* hidden terminal */
+const term=document.getElementById('term'),out=document.getElementById('tout'),inp=document.getElementById('tcmd');
+const say=t=>{out.textContent+=t+'\n';out.scrollTop=out.scrollHeight};
+const CMD={help:'about · skills · projects · contact · cv · lang de|en|fr|uk · theme · clear · exit\n(close: Esc, ✕ or click outside)',about:'Anton Zinchenko, web designer and frontend developer in Dortmund.\nBuilds websites from scratch. Ready for a test task.',skills:N.join(', '),hint:'Old gamers know the way. On a phone: the dot after my name likes to be tapped.',projects:'obsmazhka  → zinchenkoanton11.github.io/obsmazhka\ncatarsis   → zinchenkoanton11.github.io/catarsis',contact:'+49 171 4751019\nzinchenko.anton.ig@gmail.com'};
+function run(c){const[a,b]=c.trim().split(/\s+/);say('$ '+c);if(!a)return;if(CMD[a])say(CMD[a]);else if(a==='clear')out.textContent='';else if(a==='exit')term.hidden=true;else if(a==='cv'){say('Opening CV…');location.href='Lebenslauf_Anton_Zinchenko.pdf'}else if(a==='lang'&&T[b]){setLang(b);say('ok: '+b)}else if(a==='theme'){document.getElementById('themeBtn').click();say('ok')}else say('command not found: '+a+'  (try: help)')}
+document.getElementById('tin').addEventListener('submit',e=>{e.preventDefault();run(inp.value);inp.value=''});
+addEventListener('keydown',e=>{if((e.code==='Backquote'||e.key==='~'||e.key==='`'||e.key==='^'||e.key==='²')&&e.target!==inp){e.preventDefault();term.hidden=!term.hidden;if(!term.hidden){if(!out.textContent)say('Welcome. Type "help".');inp.focus()}}else if(e.key==='Escape')term.hidden=true});
+document.getElementById('tclose').addEventListener('click',()=>{term.hidden=true});
+document.addEventListener('pointerdown',e=>{if(!term.hidden&&!term.contains(e.target)&&!e.target.closest('footer kbd'))term.hidden=true});
+document.querySelector('footer kbd').addEventListener('click',()=>{term.hidden=false;if(!out.textContent)say('Welcome. Type "help".');inp.focus()});
+/* easter egg: Konami code or 7 taps on the logo dot -> particles spell a word, then a reward card */
+const egg=document.getElementById('egg'),eggCode=document.getElementById('eggcode');
+const KON=['arrowup','arrowup','arrowdown','arrowdown','arrowleft','arrowright','arrowleft','arrowright','b','a'];let ki=0;
+function codeFor(){let c=store.get('eggcode');if(!c){const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';c='AZ-';const r=new Uint32Array(6);crypto.getRandomValues(r);for(const n of r)c+=a[n%a.length];store.set('eggcode',c)}return c}
+function morph(word){const o=document.createElement('canvas');o.width=W;o.height=H;const c=o.getContext('2d');c.fillStyle='#000';c.textAlign='center';c.textBaseline='middle';let fs=Math.min(H*.3,260);c.font='800 '+fs+'px Geist, sans-serif';const mw=c.measureText(word).width;if(mw>W*.86){fs*=W*.86/mw;c.font='800 '+fs+'px Geist, sans-serif'}c.fillText(word,W/2,Math.min(H/2,innerHeight*.42));const d=c.getImageData(0,0,W,H).data;const pts=[];const g=W<600?4:7;for(let y=0;y<H;y+=g)for(let x=0;x<W;x+=g)if(d[(y*W+x)*4+3]>128)pts.push([x,y]);pts.sort(()=>Math.random()-.5);P=P.filter(p=>!p.extra);while(P.length<pts.length){const q=P[Math.floor(Math.random()*P.length)];P.push({hx:q.hx,hy:q.hy,x:Math.random()*W,y:H,vx:0,vy:0,extra:1})}P.forEach((p,i)=>{if(i<pts.length){p.tx=pts[i][0];p.ty=pts[i][1]}else{p.tx=p.ty=null}});eggOn=true;if(still){P.forEach(p=>{if(p.tx!=null){p.x=p.tx;p.y=p.ty}});drawField()}}
+function openEgg(){scrollTo({top:0,behavior:still?'auto':'smooth'});morph(lang==='uk'?'УРА!':lang==='fr'?'BRAVO':lang==='en'?'HIRED?':'GEFUNDEN');const c=codeFor();eggCode.textContent=c;document.getElementById('eggmail').href='mailto:zinchenko.anton.ig@gmail.com?subject='+encodeURIComponent('Easter Egg '+c);setTimeout(()=>{egg.hidden=false},still?0:1600)}
+function closeEgg(){egg.hidden=true;eggOn=false;P=P.filter(p=>!p.extra);P.forEach(p=>{p.tx=p.ty=null});if(still)drawField()}
+document.getElementById('eggx').addEventListener('click',closeEgg);
+egg.addEventListener('pointerdown',e=>{if(e.target===egg)closeEgg()});
+addEventListener('keydown',e=>{if(e.target===inp)return;const k=e.code==='KeyB'?'b':e.code==='KeyA'?'a':(e.key||'').toLowerCase();ki=k===KON[ki]?ki+1:(k===KON[0]?1:0);if(ki===KON.length){ki=0;openEgg()}if(e.key==='Escape'&&!egg.hidden)closeEgg()});
+let taps=0,tapT=0;document.querySelector('.logo i').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const t=performance.now();taps=t-tapT<900?taps+1:1;tapT=t;if(taps>=7){taps=0;openEgg()}});
+
+/* hidden hint under the portrait: only the part under the cursor is revealed */
+const sec=document.getElementById('secret');
+sec.addEventListener('pointermove',e=>{const r=sec.getBoundingClientRect();sec.style.setProperty('--sx',(e.clientX-r.left)+'px');sec.style.setProperty('--sy',(e.clientY-r.top)+'px')});
+sec.addEventListener('pointerleave',()=>{sec.style.setProperty('--sx','-200px');sec.style.setProperty('--sy','-200px')});
+
+}
+</script>
+</body>
+</html>
