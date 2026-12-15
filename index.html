@@ -489,8 +489,11 @@ function openEgg(){scrollTo({top:0,behavior:still?'auto':'smooth'});morph(lang==
 function closeEgg(){egg.hidden=true;eggOn=false;P=P.filter(p=>!p.extra);P.forEach(p=>{p.tx=p.ty=null});if(still)drawField()}
 document.getElementById('eggx').addEventListener('click',closeEgg);
 egg.addEventListener('pointerdown',e=>{if(e.target===egg)closeEgg()});
-addEventListener('keydown',e=>{if(e.target===inp)return;const k=e.code==='KeyB'?'b':e.code==='KeyA'?'a':(e.key||'').toLowerCase();ki=k===KON[ki]?ki+1:(k===KON[0]?1:0);if(ki===KON.length){ki=0;openEgg()}if(e.key==='Escape'&&!egg.hidden)closeEgg()});
-let taps=0,tapT=0;document.querySelector('.logo i').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const t=performance.now();taps=t-tapT<900?taps+1:1;tapT=t;if(taps>=7){taps=0;openEgg()}});
+addEventListener('keydown',e=>{if(e.target===inp)return;const k=e.code==='KeyB'?'b':e.code==='KeyA'?'a':(e.key||'').toLowerCase();ki=k===KON[ki]?ki+1:(k===KON[0]?1:0);if(ki===KON.length){ki=0;haptic([40,60,120]);openEgg()}if(e.key==='Escape'&&!egg.hidden)closeEgg()});
+/* haptics: Vibration API on Android, iOS 18+ Safari switch-toggle trick */
+const hapEl=(()=>{const l=document.createElement('label');l.setAttribute('aria-hidden','true');l.style.cssText='position:fixed;left:-99px;top:0;width:1px;height:1px;overflow:hidden;opacity:0';const c=document.createElement('input');c.type='checkbox';c.setAttribute('switch','');c.tabIndex=-1;l.append(c);document.body.append(l);return l})();
+function haptic(p){if(still)return;try{if(navigator.vibrate){navigator.vibrate(p);return}}catch(e){}const n=Array.isArray(p)?Math.ceil(p.length/2):1;for(let i=0;i<n;i++)setTimeout(()=>hapEl.click(),i*90)}
+let taps=0,tapT=0;document.querySelector('.logo i').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const t=performance.now();taps=t-tapT<900?taps+1:1;tapT=t;if(taps>=7){taps=0;haptic([40,60,40,60,120]);openEgg()}else haptic(taps>=5?25:12)});
 
 /* hidden hint under the portrait: only the part under the cursor is revealed */
 const sec=document.getElementById('secret');
