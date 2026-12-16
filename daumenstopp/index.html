@@ -24,7 +24,7 @@ h1{font-size:clamp(42px,6.5vw,92px);line-height:1}
 .stage{position:relative}
 .stage{--k:1;--ty:290px}.grip{position:absolute;top:34px;left:50%;width:min(370px,100%);height:790px;margin-left:max(-185px,-50%);transform:rotate(5deg);will-change:transform}
 .ph{isolation:isolate;position:absolute;inset:0;background:var(--ink);border-radius:54px;padding:13px;box-shadow:-26px 30px 0 #a898ee}
-.gh,.tps{position:absolute;pointer-events:none;overflow:visible}.gh{width:calc(420px*var(--k));left:calc(100% - 270px*var(--k));top:var(--ty)}.thb{transform-origin:75.700% 37.500%;will-change:transform}.tps{width:calc(90px*var(--k));left:calc(-42px*var(--k));top:calc(var(--ty) + 6px*var(--k))}
+.gh,.tps{position:absolute;pointer-events:none;overflow:visible}.gh{width:calc(420*var(--u));left:calc(100% - 270*var(--u));top:var(--ty)}.thb{transform-origin:75.700% 37.500%;will-change:transform}.tps{width:calc(90*var(--u));left:calc(-42*var(--u));top:calc(var(--ty) + 6*var(--u))}
 #bar{position:absolute;z-index:1;inset:13px 13px auto;height:54px;padding:4px 22px 0 34px;background:#fff;border-radius:42px 42px 0 0;display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:17px;font-variant-numeric:tabular-nums}#bar svg{width:78px;height:17px}#bar svg text{font:800 11.5px Figtree,sans-serif}
 #akku{position:absolute;z-index:3;top:13px;right:13px;width:84px;height:54px;border:0;background:none;border-radius:0 42px 0 0}
 .bt .fl{fill:var(--ink)}.low .fl{fill:#e0182d}.low .fl{animation:bl 4.5s ease-in-out infinite}.chg .fl{fill:#178a45}@keyframes bl{50%{opacity:.6}}
@@ -97,13 +97,13 @@ html:not(.kb) :focus{outline:none!important}#peek:focus-visible{outline:3px soli
 .sl h2{font-size:clamp(30px,4.4vw,60px);max-width:none;text-wrap:balance}.sl .t>p{font-size:clamp(17px,1.5vw,20px);margin-top:18px;max-width:46ch}.sl dl{margin:22px 0 0;max-width:52ch}.sl dl div{padding:10px 0;border-top:2px solid currentColor}.sl dt{font-weight:800}.sl dd{margin:0}
 .sl .cta{border:0;margin-top:22px}.sl.l .cta,.sl.o .cta{background:var(--ink);color:#fff}.sl .cta:hover{background:#fff;color:var(--ink)}
 .v{justify-self:center;width:100%;max-width:560px}.v svg{display:block}.reg{display:block;font-weight:800;margin-top:20px}.reg input{display:block;width:100%;height:44px;margin:4px 0 0;accent-color:var(--or)}
-.mini{--k:.78;--ty:170px;position:relative;width:270px;height:440px;margin:0 auto;border-radius:42px 42px 0 0}.mini .fr0{position:absolute;inset:0;background:var(--ink);border-radius:42px 42px 0 0;padding:10px 10px 0}.mini .sc{height:100%;border-radius:32px 32px 0 0;overflow:hidden;background:#fff}.mini .po{padding-bottom:14px}.mini .po p{padding-left:26px}.mini .cl{position:absolute;inset:0 -90px 0 -60px;overflow:hidden;pointer-events:none}.mini .cl>div{position:absolute;inset:0 90px 0 60px}
+.mini{--u:.78px;--ty:170px;position:relative;width:270px;height:440px;margin:0 auto;border-radius:42px 42px 0 0}.mini .fr0{position:absolute;inset:0;background:var(--ink);border-radius:42px 42px 0 0;padding:10px 10px 0}.mini .sc{height:100%;border-radius:32px 32px 0 0;overflow:hidden;background:#fff}.mini .po{padding-bottom:14px}.mini .po p{padding-left:26px}.mini .cl{position:absolute;inset:0 -90px 0 -60px;overflow:hidden;pointer-events:none}.mini .cl>div{position:absolute;inset:0 90px 0 60px}
 .gb{width:100%}.gbt{font:400 clamp(30px,4vw,48px) "Dela Gothic One",Figtree,sans-serif;margin-top:16px;line-height:1.1}
 .lay{display:grid;gap:0;padding:10px 0 20px}.lay div{height:120px;margin-top:-34px;transform:skewX(-24deg);margin-inline:44px;border-radius:14px;border:3px solid var(--ink);display:flex;align-items:flex-end;padding:12px 18px;font-weight:800;font-size:18px}.lay div:first-child{margin-top:0}.lay b{transform:skewX(24deg)}
 .tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;text-align:center;font-weight:800}.tri svg{width:100%;overflow:visible}.sl .still{animation:none}
 .par{background:var(--ink);color:#fff;border-radius:24px;padding:clamp(22px,3vw,36px);font-size:clamp(18px,1.7vw,23px);line-height:1.4;font-weight:600}.par b{display:block;color:var(--or);margin-bottom:8px}
 .big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 24px}.big b{display:block;font:400 clamp(44px,7vw,96px)/1 "Dela Gothic One",Figtree,sans-serif;color:var(--or)}
-@media(max-width:760px){.sl{grid-template-columns:minmax(0,1fr);align-content:start;gap:26px}.mini{--k:.62;--ty:120px;width:220px;height:330px}.lay div{height:92px;margin-inline:28px;font-size:16px}.mb{gap:8px}.mb button{padding:0 15px}}
+@media(max-width:760px){.sl{grid-template-columns:minmax(0,1fr);align-content:start;gap:26px}.mini{--u:.62px;--ty:120px;width:220px;height:330px}.lay div{height:92px;margin-inline:28px;font-size:16px}.mb{gap:8px}.mb button{padding:0 15px}}
 #fo{width:min(620px,calc(100vw - 32px))}#fo .card{background:var(--li);color:var(--ink)}#fof{display:block;width:min(190px,36vw);margin:0 auto -24px;position:relative;z-index:1;overflow:visible}
 #fo fieldset{border:0;padding:0;margin:22px 0 0}#fo legend,#fo label.q{font-weight:800;font-size:18px;padding:0;margin-bottom:10px;display:block}#fo label.q{margin-top:22px}
 .ch{display:flex;flex-wrap:wrap;gap:8px}.ch label{position:relative}.ch input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.ch span{display:flex;align-items:center;min-height:46px;padding:0 17px;border-radius:23px;border:2px solid var(--ink);font-weight:600;background:#fff}.ch input:checked+span{background:var(--ink);color:#fff}.kb .ch input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
@@ -130,6 +130,18 @@ dialog{width:100vw;max-width:none}#low,#fo,#agb{margin:auto 0 0;max-height:94dvh
 .mb:last-child button{flex:1;min-height:52px}.mb:last-child span{flex:1;display:flex;margin:0}}
 @media(max-width:380px){nav{gap:4px 11px;font-size:14px}.logo{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.hop,.sq,#wut[open],#low[open],#fo[open],#agb[open]{animation:none}}
+.stage{--pw:clamp(280px,46svh,370px);--u:calc(var(--pw)/370);--ty:calc(100px + var(--pw)*.513)}
+.grip{width:var(--pw)!important;margin-left:calc(var(--pw)/-2)!important}.hand{left:calc(50% + 10*var(--u));top:calc(var(--ty) + 34px)}#idx{width:calc(400*var(--u))!important;top:calc(var(--ty) + 34px)!important}
+#pad{width:calc(490*var(--u))!important;margin-left:calc(-245*var(--u))!important;top:calc(var(--ty) - 120*var(--u))!important}
+@media(min-width:641px) and (max-width:1000px){.stage{--pw:clamp(250px,min(46svh,38vw),370px)}.ph::after{width:76px;margin-left:-38px}#bar{padding:4px 16px 0 26px;font-size:16px}#bar svg{width:70px}}
+@media(max-height:780px) and (min-width:641px){.ph::after{width:78px;margin-left:-39px}#bar{padding:4px 18px 0 28px;font-size:16px}#bar svg{width:72px}}
+@media(max-width:640px){.stage{--pw:min(330px,86vw)!important}.grip{margin-left:calc(var(--pw)/-2 + 2px)!important}}
+@media(pointer:coarse){footer a:not(.cta),.leg .lnk{display:inline-flex;align-items:center;min-height:44px}footer ul{line-height:1.2}}
+.card{max-height:calc(100dvh - 40px);overflow:auto;overscroll-behavior:contain}#wut .card{max-height:calc(100dvh - 200px)}
+@media(min-width:641px){#fo .card{max-height:calc(100dvh - 190px)}}
+@media(min-width:641px) and (max-height:860px){#fof{width:120px;margin-bottom:-16px}#fo{width:min(720px,calc(100vw - 32px))}#fo .card{padding:28px 32px 22px;max-height:calc(100dvh - 130px)}#fo fieldset,#fo label.q{margin-top:14px}#fo legend,#fo label.q{margin-bottom:7px}#fo .go{margin-top:16px}#fo .card h2{font-size:30px}#fo .dem{margin-top:6px}}
+@media(max-height:520px){#fof,#wutf{width:84px;margin-bottom:-12px}#wut .card,#fo .card{max-height:calc(100dvh - 96px);padding:20px 24px}.card h2{font-size:26px!important}.card p{margin:8px 0 14px;font-size:16px}#low svg{display:none}.mb{padding-block:5px!important}.sl{padding-block:16px}.sl .v svg{max-height:60svh;margin:auto}.mini{height:200px;--ty:60px;--u:.5px}.ph::after{width:54px!important;margin-left:-27px!important;height:20px}#bar{font-size:14px!important;padding:2px 12px 0 22px!important}#bar svg{width:60px!important}}
+@media(min-width:761px) and (min-height:521px){.mini{height:min(440px,46svh);--ty:min(170px,18svh)}}
 </style>
 <header class="hero band" id="hero"><div class="bg" id="bg" aria-hidden="true"><i></i><i class="edge"></i><i class="desk"><svg class="cof" viewBox="0 0 150 150"><circle cx="64" cy="84" r="64" fill="#8573e6"/><circle cx="72" cy="74" r="66" fill="#fff"/><path d="M110 24c24-20 40-4 22 20" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/><circle cx="72" cy="74" r="46" fill="#4a2417"/><path d="M40 60a35 35 0 0 1 42-20" fill="none" stroke="#c9855f" stroke-width="7" stroke-linecap="round"/></svg><svg class="pen" viewBox="0 0 400 60"><path d="M30 44h330l20 8-20 8H30z" fill="#8573e6"/><path d="M24 14h320v30H24z" fill="#181229"/><path d="M24 14h320v10H24z" fill="#3a3158"/><path d="M344 14l44 15-44 15z" fill="#ffd9bd"/><path d="m372 23.500 16 5.500-16 5.500z" fill="#181229"/><path d="M0 14h24v30H0z" fill="#ff5c00"/></svg></i></div><div class="in">
 <nav aria-label="Hauptmenü"><span class="logo"><svg viewBox="0 0 26 30" aria-hidden="true"><path d="M3 30V13a10 10 0 0 1 20 0v17z" fill="#181229"/><path d="M8 15v-3a5 5 0 0 1 10 0v3a5 5 0 0 1-10 0z" fill="#ff5c00"/></svg>Daumenstopp</span><a href="#beispiele">Beispiele</a><a href="#kontakt">Kontakt</a></nav>
@@ -195,7 +207,7 @@ const A=.36,C=3*A/(2+A),N=4,D=1050,V0=.2,TH=$('thumb');
 const pose=(v,l=0)=>{TH.style.transform=`rotate(${(v-V0)*20+l*2}deg) scale(${1+(v-V0)*.1+l*.035})`};
 const run=()=>{if(busy)return;if(raf)rest();const G=feed.querySelector('.hot').offsetTop;pos=G;if(calm){rest();return}feed.scrollTop=0;const L=G/N,H=Math.min(L*C,185),W=480;let t0;
 const step=t=>{t0??=t+W;if(t<t0){if(th===TH)pose(V0-(1+V0)*sin(1-(t0-t)/W),Math.sin(Math.PI*(1-(t0-t)/W)));raf=requestAnimationFrame(step);return}
-const k=(t-t0)/D;if(k>=N){pos=G;rest();return}const i=Math.floor(k),q=k-i,u=(q-A)/(1-A);
+const k=(t-t0)/D;if(k>=N){pos=feed.querySelector('.hot').offsetTop;rest();return}const i=Math.floor(k),q=k-i,u=(q-A)/(1-A);
 pos=L*(i+(q<A?C*(q/A)**2:C+(1-C)*(1-(1-u)**3)));roll.style.transform=`translate3d(0,${-pos}px,0)`;
 const z=Math.max(0,Math.min(1,u*1.15)),lift=q<A?0:Math.sin(Math.PI*z);
 if(th===TH){const ziel=i===N-1?V0:-1;pose(q<A?-1+2*(q/A)**2:1+(ziel-1)*sin(z),lift)}else{const y=q<A?-H*(q/A)**2:-H*(1-sin(z));th.style.transform=`translate3d(${lift*26}px,${y}px,0) rotate(${y/H*5+lift*4}deg)`}
@@ -309,6 +321,6 @@ const draw=()=>{$('tabs').innerHTML=X.map((x,i)=>`<button role="tab" id="tab${i}
 const set=i=>{cur=(i+3)%3;draw();$('tab'+cur).focus({preventScroll:true})};
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(+b.id.slice(3))});
 $('tabs').addEventListener('keydown',e=>{if(e.key==='ArrowRight')set(cur+1);if(e.key==='ArrowLeft')set(cur-1)});
-draw();run()
+draw();Promise.race([document.fonts.ready,wait(1500)]).then(run)
 }</script>
 </body></html>
