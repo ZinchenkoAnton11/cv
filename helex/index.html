@@ -186,6 +186,34 @@ html[data-hx=dark] .map img{filter:invert(.92) hue-rotate(180deg) brightness(.95
 #big[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 html.bigtxt body{zoom:1.15}
 @media(max-width:520px){#big{display:none}}
+.gear{margin-left:8px;width:46px;height:46px;border:1px solid var(--line);border-radius:12px;background:none;cursor:pointer;display:grid;place-items:center;color:var(--ink);transition:transform .4s}
+.gear:hover,.gear[aria-expanded=true]{transform:rotate(60deg);border-color:var(--or)}
+@media(max-width:900px){.gear{margin-left:auto}}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:40}
+.panel{position:fixed;top:0;right:0;bottom:0;width:min(380px,100vw);background:var(--bg);color:var(--ink);z-index:50;padding:20px max(20px,env(safe-area-inset-right,0px)) 24px 20px;overflow:auto;box-shadow:-20px 0 40px -20px rgba(0,0,0,.35);animation:slin .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes slin{from{transform:translateX(100%)}}
+.panel .ph1{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.panel h3{margin:0;font-size:22px}
+.x2{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;font-size:22px;cursor:pointer}
+.panel .row{display:grid;gap:8px;padding:14px 0;border-top:1px solid var(--line)}
+.panel .row.line{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.panel .row>span{font-weight:600;font-size:15px}
+.panel small{display:block;font-weight:400;color:var(--mute);font-size:13px;margin-top:2px}
+.seg{display:flex;background:var(--soft);border-radius:12px;padding:4px;gap:4px}
+.seg.wrap{flex-wrap:wrap}
+.seg button{flex:1 1 auto;min-height:40px;border:0;border-radius:9px;background:none;cursor:pointer;font-size:14px;font-weight:500;padding:0 10px}
+.seg button[aria-pressed=true]{background:var(--bg);box-shadow:0 1px 4px rgba(0,0,0,.15);font-weight:700}
+.sw{display:inline-flex;align-items:center;gap:10px;border:0;background:none;cursor:pointer;font-size:14px;font-weight:600;min-height:44px}
+.sw span{width:46px;height:26px;border-radius:999px;background:var(--line);position:relative;transition:background .2s}
+.sw span::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+.sw[aria-pressed=true] span{background:var(--or)}.sw[aria-pressed=true] span::after{transform:translateX(20px)}
+html.z1 body{zoom:1.15}html.z2 body{zoom:1.3}
+html.hc{--mute:light-dark(#1d1d1d,#efefef);--line:light-dark(#4a4a4a,#bdbdbd);--orink:light-dark(#8a3f00,#ffb366)}
+html.hc .card,html.hc .box,html.hc .field,html.hc .chip,html.hc .kw{border-width:2px}
+html.hc a{text-decoration-thickness:2px}
+html.nomo *,html.nomo *::before,html.nomo *::after{transition:none!important;animation:none!important}
+html.speak main p,html.speak main h1,html.speak main h2,html.speak main h3,html.speak main li,html.speak main dd,html.speak dialog p,html.speak footer p{cursor:help}
+.reading{outline:3px solid var(--or);outline-offset:4px;border-radius:6px}
 .exp{max-width:1240px;margin:0 auto 26px;background:#fff4e6;border:2px dashed #ef7d00;border-radius:16px;padding:14px 18px;font-size:15px;color:#3a2a14}
 .exp b{color:#111}
 html[data-hx=dark] .exp{background:#2a1f12;color:#f3e2cc}html[data-hx=dark] .exp b{color:#fff}
@@ -207,12 +235,12 @@ html[data-hx=dark] .exp{background:#2a1f12;color:#f3e2cc}html[data-hx=dark] .exp
       <a href="https://www.helex-institut.de/html/publikationen.html" data-k="nav_pub"></a>
       <a href="#kontakt" class="cta" data-k="nav_k"></a>
     </nav>
-    <button class="thm" id="big" aria-pressed="false"><b style="font-size:13px">A</b><b style="font-size:17px;margin-left:-3px">A</b></button>
-    <button class="thm" id="thm"></button>
-    <div class="lang" id="lang"></div>
+    <button class="gear" id="gear" aria-expanded="false" aria-controls="panel"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
   </div>
 </header>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="panel" id="panel" hidden></aside>
 
 <main id="top">
 <section class="band hero">
@@ -525,7 +553,6 @@ const renderStatic=()=>{
  document.querySelectorAll('[data-k]').forEach(el=>{const v=t(el.dataset.k);if(v!=null)el.innerHTML=v});
  document.querySelectorAll('[data-x]').forEach(el=>{el.hidden=!(PERSONAL&&L==='ru');if(!el.hidden)el.innerHTML=EXP[el.dataset.x]});
  $('q').placeholder=t('ph');$('q').setAttribute('aria-label',t('ph'));
- $('lang').innerHTML=`<button id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="${esc(t('lang'))}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>${L.toUpperCase()}</button><ul id="langList" hidden>${AVAIL.map(l=>`<li><button data-l="${l}" aria-current="${l===L}">${LN[l]}</button></li>`).join('')}</ul>`;
  const FI=[['r','transfer'],['m','zahnrad'],['e','vera']];
  $('fields').innerHTML=FI.map(([c,m])=>`<button class="field" data-f="${c}">${art(m,c,'sq')}<div><h3>${esc(catN(c))}</h3><span>${esc(t('np').replace('{n}',P.filter(p=>p[3]===c).length))}</span></div></button>`).join('');
  const top=Object.keys(KW).map((k,o)=>[k,kwCount(k),o]).sort((a,b)=>b[1]-a[1]||a[2]-b[2]).slice(0,6);
@@ -555,8 +582,6 @@ $('q').addEventListener('input',e=>{q=e.target.value;render()});
 $('moreBtn').addEventListener('click',()=>{all=true;render()});
 document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='TEXTAREA'){e.preventDefault();$('projekte').scrollIntoView();$('q').focus()}});
 
-$('lang').addEventListener('click',e=>{const lb=e.target.closest('#langBtn');if(lb){const ul=$('langList');ul.hidden=!ul.hidden;lb.setAttribute('aria-expanded',!ul.hidden);return}const b=e.target.closest('[data-l]');if(b){L=b.dataset.l;try{localStorage.setItem('helex-lang',L)}catch(x){}renderStatic();applyTheme();window.__bigLabel&&window.__bigLabel();if(dlg.open)show(open)}});
-document.addEventListener('click',e=>{if(!e.target.closest('#lang')){const ul=$('langList');if(ul)ul.hidden=true}});
 
 const dlg=$('dlg');let open=0;
 const show=i=>{open=i;const p=P[i];
@@ -578,17 +603,59 @@ $('form').addEventListener('submit',e=>{e.preventDefault();$('ok').hidden=false}
 const TH={de:['Auto (Tageszeit)','Hell','Dunkel'],en:['Auto (time of day)','Light','Dark'],fr:['Auto (heure du jour)','Clair','Sombre'],es:['Auto (hora del día)','Claro','Oscuro'],it:['Auto (ora del giorno)','Chiaro','Scuro'],ru:['Авто (по времени суток)','Светлая','Тёмная']};
 const MODES=['auto','light','dark'];
 const ICO={auto:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>',light:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>',dark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>'};
-const applyTheme=()=>{const m=document.documentElement.dataset.mode||'auto';const h=new Date().getHours();document.documentElement.dataset.hx=m==='auto'?(h>=7&&h<20?'light':'dark'):m;const lab=TH[L][MODES.indexOf(m)];const vis=document.documentElement.dataset.hx;$('thm').innerHTML=ICO[vis==='dark'?'dark':'light']+'<span>'+esc(m==='auto'?lab.split(' (')[0]:TH[L][vis==='dark'?2:1])+'</span>';$('thm').title=lab;$('thm').setAttribute('aria-label',lab)};
-$('thm').addEventListener('click',()=>{const r=document.documentElement;const m=r.dataset.mode||'auto';const n=m==='auto'?(r.dataset.hx==='dark'?'light':'dark'):'auto';r.dataset.mode=n;try{localStorage.setItem('helex-theme',n)}catch(e){}applyTheme()});
-setInterval(applyTheme,60000);
-{let big=false;try{big=localStorage.getItem('helex-big')==='1'}catch(e){}const setBig=v=>{big=v;document.documentElement.classList.toggle('bigtxt',v);$('big').setAttribute('aria-pressed',v);$('big').title=t('big');$('big').setAttribute('aria-label',t('big'));try{localStorage.setItem('helex-big',v?'1':'0')}catch(e){}};setBig(big);$('big').addEventListener('click',()=>setBig(!big));window.__bigLabel=()=>setBig(big)}
 
 const _rs=renderStatic;
+
+const PS={
+de:{set:'Einstellungen',lang:'Sprache',view:'Darstellung',auto:'Auto',light:'Hell',dark:'Dunkel',size:'Schriftgröße',contrast:'Hoher Kontrast',motion:'Animationen',speak:'Vorlesen',hint:'Text antippen – er wird vorgelesen.',on:'An',off:'Aus',reset:'Zurücksetzen',close:'Schließen'},
+en:{set:'Settings',lang:'Language',view:'Appearance',auto:'Auto',light:'Light',dark:'Dark',size:'Text size',contrast:'High contrast',motion:'Animations',speak:'Read aloud',hint:'Tap any text to hear it.',on:'On',off:'Off',reset:'Reset',close:'Close'},
+fr:{set:'Réglages',lang:'Langue',view:'Affichage',auto:'Auto',light:'Clair',dark:'Sombre',size:'Taille du texte',contrast:'Contraste élevé',motion:'Animations',speak:'Lecture vocale',hint:'Touchez un texte pour l’écouter.',on:'Oui',off:'Non',reset:'Réinitialiser',close:'Fermer'},
+es:{set:'Ajustes',lang:'Idioma',view:'Apariencia',auto:'Auto',light:'Claro',dark:'Oscuro',size:'Tamaño de letra',contrast:'Alto contraste',motion:'Animaciones',speak:'Leer en voz alta',hint:'Toca un texto para oírlo.',on:'Sí',off:'No',reset:'Restablecer',close:'Cerrar'},
+it:{set:'Impostazioni',lang:'Lingua',view:'Aspetto',auto:'Auto',light:'Chiaro',dark:'Scuro',size:'Dimensione testo',contrast:'Contrasto elevato',motion:'Animazioni',speak:'Lettura vocale',hint:'Tocca un testo per ascoltarlo.',on:'Sì',off:'No',reset:'Ripristina',close:'Chiudi'},
+ru:{set:'Настройки',lang:'Язык',view:'Тема',auto:'Авто',light:'Светлая',dark:'Тёмная',size:'Размер шрифта',contrast:'Высокий контраст',motion:'Анимации',speak:'Озвучка',hint:'Нажми на любой текст — он прочитается вслух.',on:'Вкл',off:'Выкл',reset:'Сбросить',close:'Закрыть'}};
+const VOICE={de:'de-DE',en:'en-GB',fr:'fr-FR',es:'es-ES',it:'it-IT',ru:'ru-RU'};
+const ST={size:0,hc:false,nomo:false,speak:false};
+try{Object.assign(ST,JSON.parse(localStorage.getItem('helex-set')||'{}'))}catch(e){}
+const saveST=()=>{try{localStorage.setItem('helex-set',JSON.stringify(ST))}catch(e){}};
+const R=document.documentElement;
+const applyTheme=()=>{const m=R.dataset.mode||'auto';const h=new Date().getHours();R.dataset.hx=m==='auto'?(h>=7&&h<20?'light':'dark'):m};
+const applyST=()=>{R.classList.toggle('z1',ST.size===1);R.classList.toggle('z2',ST.size===2);R.classList.toggle('hc',ST.hc);R.classList.toggle('nomo',ST.nomo);R.classList.toggle('speak',ST.speak);if(!ST.speak&&window.speechSynthesis)speechSynthesis.cancel()};
+const seg=(name,opts,cur)=>`<div class="seg" role="group">${opts.map(([v,lab])=>`<button data-set="${name}" data-v="${v}" aria-pressed="${String(v)===String(cur)}">${lab}</button>`).join('')}</div>`;
+const sw=(name,val)=>`<button class="sw" data-set="${name}" data-v="toggle" aria-pressed="${val}"><span></span>${esc(val?PS[L].on:PS[L].off)}</button>`;
+const renderPanel=()=>{const p=PS[L];const m=R.dataset.mode||'auto';
+ $('gear').setAttribute('aria-label',p.set);$('gear').title=p.set;
+ $('panel').innerHTML=`<div class="ph1"><h3>${esc(p.set)}</h3><button class="x2" id="pclose" aria-label="${esc(p.close)}">×</button></div>
+ <div class="row"><span>${esc(p.lang)}</span><div class="seg wrap">${AVAIL.map(l=>`<button data-set="lang" data-v="${l}" aria-pressed="${l===L}">${LN[l]}</button>`).join('')}</div></div>
+ <div class="row"><span>${esc(p.view)}</span>${seg('mode',[['auto',esc(p.auto)],['light',esc(p.light)],['dark',esc(p.dark)]],m)}</div>
+ <div class="row"><span>${esc(p.size)}</span>${seg('size',[[0,'<b style="font-size:14px">A</b>'],[1,'<b style="font-size:18px">A</b>'],[2,'<b style="font-size:22px">A</b>']],ST.size)}</div>
+ <div class="row line"><span>${esc(p.contrast)}</span>${sw('hc',ST.hc)}</div>
+ <div class="row line"><span>${esc(p.motion)}</span>${sw('nomo',!ST.nomo)}</div>
+ <div class="row line"><span>${esc(p.speak)}<small>${esc(p.hint)}</small></span>${sw('speak',ST.speak)}</div>
+ <button class="btn" id="preset" style="margin-top:8px">${esc(p.reset)}</button>`};
+const openPanel=o=>{$('panel').hidden=!o;$('gear').setAttribute('aria-expanded',o);$('scrim').hidden=!o;if(o){renderPanel();$('pclose').focus()}};
+$('gear').addEventListener('click',()=>openPanel($('panel').hidden));
+$('scrim').addEventListener('click',()=>openPanel(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('panel').hidden)openPanel(false)});
+$('panel').addEventListener('click',e=>{
+ if(e.target.closest('#pclose')){openPanel(false);return}
+ if(e.target.closest('#preset')){Object.assign(ST,{size:0,hc:false,nomo:false,speak:false});R.dataset.mode='auto';try{localStorage.setItem('helex-theme','auto')}catch(x){}saveST();applyST();applyTheme();renderPanel();return}
+ const b=e.target.closest('[data-set]');if(!b)return;const k=b.dataset.set,v=b.dataset.v;
+ if(k==='lang'){L=v;try{localStorage.setItem('helex-lang',L)}catch(x){}renderStatic();if(dlg.open)show(open)}
+ else if(k==='mode'){R.dataset.mode=v;try{localStorage.setItem('helex-theme',v)}catch(x){}applyTheme()}
+ else if(k==='size'){ST.size=+v}
+ else if(k==='hc'){ST.hc=!ST.hc}
+ else if(k==='nomo'){ST.nomo=!ST.nomo}
+ else if(k==='speak'){ST.speak=!ST.speak;if(ST.speak&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(PS[L].hint);u.lang=VOICE[L];speechSynthesis.cancel();speechSynthesis.speak(u)}}
+ saveST();applyST();renderPanel()});
+document.addEventListener('click',e=>{if(!ST.speak||!window.speechSynthesis)return;if(e.target.closest('#panel,#gear,button,a,input,textarea'))return;const el=e.target.closest('main p,main h1,main h2,main h3,main li,main dd,main dt,footer p,footer li,dialog p,dialog h3,.lead,.kick');if(!el)return;const txt=el.innerText.trim();if(!txt)return;document.querySelectorAll('.reading').forEach(x=>x.classList.remove('reading'));el.classList.add('reading');const u=new SpeechSynthesisUtterance(txt);u.lang=VOICE[L];u.onend=()=>el.classList.remove('reading');speechSynthesis.cancel();speechSynthesis.speak(u)},true);
+setInterval(applyTheme,60000);
+applyST();
+
 renderStatic();applyTheme();
 {
 const ov=$('intro'),ix=$('ix'),lx=$('lx'),bgl=ov.querySelector('.ibg');
 const done=()=>{document.documentElement.classList.remove('intro-on');ov.remove()};
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches||ST.nomo;
 if(reduce||!ix.animate){done()}else{
  document.documentElement.classList.add('intro-on');
  const ready=Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(r=>setTimeout(r,700))]);
